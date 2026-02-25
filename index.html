@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library & Information English • International style</title>
+    <style>
+        /* ----- modern reset & base ----- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ----- design tokens (international standard palette) ----- */
+        :root {
+            --primary: #2563eb;               /* clean, accessible blue */
+            --primary-light: #3b82f6;
+            --primary-soft: #dbeafe;
+            --secondary: #475569;
+            --surface: #ffffff;
+            --background: #f8fafc;            /* soft neutral background */
+            --text-title: #0f172a;             /* high emphasis */
+            --text-body: #1e293b;
+            --text-muted: #64748b;
+            --border-light: #e2e8f0;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+            --card-shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+            --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.3);
+            --radius-md: 12px;
+            --radius-sm: 10px;
+            --transition: all 0.2s ease;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', 'Noto Sans', sans-serif;
+            background-color: var(--background);
+            color: var(--text-body);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1.5rem;
+        }
+
+        /* ----- main container ----- */
+        .app-wrapper {
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        /* ----- header section ----- */
+        .header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .header h2 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--text-title);
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .header h2 span {
+            background: var(--primary-soft);
+            color: var(--primary);
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: 500;
+            margin-left: 0.5rem;
+            border: 1px solid rgba(37, 99, 235, 0.15);
+        }
+
+        .subhead {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-top: 0.25rem;
+            font-weight: 350;
+        }
+
+        /* ----- search (elevated, accessible) ----- */
+        .search-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto 2.5rem auto;
+        }
+
+        .search-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1.2rem;
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        #searchInput {
+            width: 100%;
+            padding: 1rem 1.2rem 1rem 3.5rem;
+            border: 1px solid var(--border-light);
+            border-radius: 60px;
+            font-size: 1rem;
+            background-color: var(--surface);
+            color: var(--text-body);
+            transition: var(--transition);
+            box-shadow: var(--card-shadow);
+            -webkit-appearance: none;
+        }
+
+        #searchInput:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: var(--focus-ring), var(--card-shadow);
+        }
+
+        #searchInput::placeholder {
+            color: #94a3b8;
+            font-weight: 300;
+        }
+
+        /* ----- phrase grid (international card design) ----- */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            width: 100%;
+        }
+
+        .phrase-card {
+            background-color: var(--surface);
+            border-radius: var(--radius-md);
+            padding: 1.25rem 1.25rem 1.25rem 1.5rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: var(--transition);
+            backdrop-filter: blur(2px);
+        }
+
+        .phrase-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--card-shadow-hover);
+            border-color: var(--primary-soft);
+        }
+
+        .text-content {
+            flex: 1;
+            padding-right: 0.75rem;
+        }
+
+        .english {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.3rem;
+            letter-spacing: -0.01em;
+        }
+
+        .myanmar {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            display: block;
+            line-height: 1.4;
+            /* prefer system fonts that cover Myanmar (like Noto Sans Myanmar) */
+            font-family: 'Noto Sans Myanmar', 'Myanmar3', 'Yunghkio', 'Masterpiece Uni Sans', sans-serif;
+        }
+
+        /* ----- play button (international style, accessible) ----- */
+        .play-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 44px;
+            height: 44px;
+            font-size: 1.4rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            flex-shrink: 0;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+            line-height: 1;
+            padding: 0;
+        }
+
+        .play-btn:hover {
+            background-color: #1d4ed8; /* darker primary */
+            transform: scale(1.06);
+            box-shadow: 0 8px 16px -4px rgba(37, 99, 235, 0.4);
+        }
+
+        .play-btn:active {
+            transform: scale(0.98);
+            background-color: #1e40af;
+        }
+
+        .play-btn:focus-visible {
+            outline: none;
+            box-shadow: var(--focus-ring), 0 4px 12px rgba(37, 99, 235, 0.4);
+        }
+
+        /* ----- footer note ----- */
+        .footer-note {
+            margin-top: 3rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-align: center;
+            border-top: 1px solid var(--border-light);
+            padding-top: 1.5rem;
+            width: 100%;
+            max-width: 700px;
+        }
+
+        .footer-note i {
+            font-style: normal;
+            background: #eef2ff;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            color: var(--primary);
+        }
+
+        /* ----- responsive tweaks ----- */
+        @media (max-width: 600px) {
+            body { padding: 1.5rem 1rem; }
+            .header h2 { font-size: 1.8rem; }
+            .phrase-card { padding: 1rem; }
+            .english { font-size: 1rem; }
+            .myanmar { font-size: 0.9rem; }
+            .play-btn { width: 40px; height: 40px; font-size: 1.3rem; }
+        }
+
+        @media (prefers-reduced-motion) {
+            * { transition: none !important; }
+        }
+
+        /* simple fallback for Myanmar script if specialised font missing */
+        @supports not (font-family: 'Noto Sans Myanmar') {
+            .myanmar {
+                font-family: 'Segoe UI', system-ui, sans-serif;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-wrapper">
+        <div class="header">
+            <h2>
+                📚 Library & Information System English 
+                <span>50+</span>
+            </h2>
+            <div class="subhead">စာကြည့်တိုက်သုံး အသုံးချအင်္ဂလိပ်စကားပြောများ</div>
+        </div>
+
+        <div class="search-container">
+            <div class="search-wrapper">
+                <span class="search-icon">🔎</span>
+                <input type="text" id="searchInput" placeholder="ရှာဖွေရန် (eg. borrow, library card, ငှား, ကတ်...)" aria-label="Search library phrases">
+            </div>
+        </div>
+
+        <!-- dynamic card container -->
+        <div class="container" id="phraseContainer"></div>
+
+        <div class="footer-note">
+            <i>🔊</i> အင်္ဂလိပ်စကားပြောကို နားဆင်ရန် အသံခလုတ်ကိုနှိပ်ပါ။
+        </div>
+    </div>
+
+    <script>
+        // library phrases array (50+ items)
+        const libraryPhrases = [
+            { en: "How can I help you?", mm: "ဘာများ ကူညီပေးရမလဲခင်ဗျာ။" },
+            { en: "I'd like to borrow this book.", mm: "ဒီစာအုပ်ကို ငှားချင်လို့ပါ။" },
+            { en: "Do you have a library card?", mm: "စာကြည့်တိုက်ကတ် ရှိပါသလား။" },
+            { en: "I want to register for a new card.", mm: "ကတ်အသစ် လျှောက်ချင်ပါတယ်။" },
+            { en: "Fill out this application form.", mm: "ဒီလျှောက်လွှာပုံစံကို ဖြည့်ပေးပါ။" },
+            { en: "How many books can I borrow?", mm: "စာအုပ် ဘယ်နှအုပ်အထိ ငှားလို့ရလဲ။" },
+            { en: "You can borrow up to three books.", mm: "သုံးအုပ်အထိ ငှားလို့ရပါတယ်။" },
+            { en: "The loan period is two weeks.", mm: "ငှားရမ်းသက်တမ်းက နှစ်ပတ်ပါ။" },
+            { en: "Where is the science section?", mm: "သိပ္ပံဘာသာရပ်ကဏ္ဍက ဘယ်မှာလဲ။" },
+            { en: "This book is for reference only.", mm: "ဒီစာအုပ်က ကိုးကားဖတ်ရှုဖို့ပဲ ဖြစ်ပါတယ်။ (အပြင်ပေးမငှားပါ)" },
+            { en: "I need to return these books.", mm: "ဒီစာအုပ်တွေကို ပြန်အပ်ချင်ပါတယ်။" },
+            { en: "Your books are overdue.", mm: "စာအုပ်တွေ အပ်ရမယ့်ရက် ကျော်နေပါပြီ။" },
+            { en: "Is there a fine for late returns?", mm: "နောက်ကျကြေး ပေးရမလား။" },
+            { en: "The fine is 500 kyats per day.", mm: "တစ်ရက်ကို ဒဏ်ကြေး ၅၀၀ ကျပ်ပါ။" },
+            { en: "Can I renew this book?", mm: "ဒီစာအုပ်ကို သက်တမ်းတိုးလို့ရမလား။" },
+            { en: "I am looking for a novel by Orwell.", mm: "Orwell ရေးတဲ့ ဝတ္ထုကို ရှာနေတာပါ။" },
+            { en: "Check the online catalog (OPAC).", mm: "အွန်လိုင်းကတ်တလောက်မှာ စစ်ကြည့်ပါ။" },
+            { en: "Keep the library quiet, please.", mm: "စာကြည့်တိုက်ထဲမှာ တိတ်တိတ်နေပေးပါ။" },
+            { en: "No food or drinks allowed.", mm: "အစားအသောက်နဲ့ ဖျော်ရည် မယူရပါ။" },
+            { en: "Is there free Wi-Fi here?", mm: "ဒီမှာ ဝိုင်ဖိုင် အခမဲ့ရသလား။" },
+            { en: "You can use the computers for an hour.", mm: "ကွန်ပျူတာကို တစ်နာရီ သုံးလို့ရပါတယ်။" },
+            { en: "Where is the photocopy machine?", mm: "မိတ္တူကူးစက် ဘယ်မှာလဲ။" },
+            { en: "The magazine is in the reading area.", mm: "မဂ္ဂဇင်းက စာဖတ်ခန်းထဲမှာ ရှိပါတယ်။" },
+            { en: "This book is currently checked out.", mm: "ဒီစာအုပ်ကို တစ်ယောက်ယောက် ငှားသွားပါတယ်။" },
+            { en: "Would you like to reserve it?", mm: "ကြိုတင်မှာယူ (Reserve) ထားချင်သလား။" },
+            { en: "The library is closing in ten minutes.", mm: "နောက် ၁၀ မိနစ်နေရင် စာကြည့်တိုက် ပိတ်ပါတော့မယ်။" },
+            { en: "Please put the books back on the cart.", mm: "စာအုပ်တွေကို လှည်းပေါ် ပြန်တင်ထားပေးပါ။" },
+            { en: "Do not reshelve the books yourself.", mm: "စာအုပ်တွေကို စင်ပေါ် ကိုယ်တိုင် ပြန်မစီပါနဲ့။" },
+            { en: "I lost my library card.", mm: "ကျွန်တော့် စာကြည့်တိုက်ကတ် ပျောက်သွားလို့ပါ။" },
+            { en: "You need to pay for the lost book.", mm: "ပျောက်သွားတဲ့ စာအုပ်အတွက် လျော်ကြေးပေးရပါမယ်။" },
+            { en: "Are these journals available online?", mm: "ဒီဂျာနယ်တွေကို အွန်လိုင်းမှာ ဖတ်လို့ရလား။" },
+            { en: "The archives are on the second floor.", mm: "မှတ်တမ်းတိုက်က ဒုတိယထပ်မှာ ရှိပါတယ်။" },
+            { en: "I'm doing research on history.", mm: "သမိုင်းဘာသာရပ်အတွက် သုတေသနလုပ်နေတာပါ။" },
+            { en: "Can you recommend a good book?", mm: "စာအုပ်ကောင်းလေး တစ်အုပ်လောက် ညွှန်းပေးမလား။" },
+            { en: "Which genre do you prefer?", mm: "ဘယ်လို အမျိုးအစားကို ပိုကြိုက်သလဲ။" },
+            { en: "The bibliography is at the end.", mm: "ကျမ်းကိုးစာရင်းက အဆုံးမှာ ပါပါတယ်။" },
+            { en: "Please handle the books with care.", mm: "စာအုပ်တွေကို ဂရုတစိုက် ကိုင်တွယ်ပါ။" },
+            { en: "Is the library open on Sundays?", mm: "တနင်္ဂနွေနေ့ စာကြည့်တိုက် ဖွင့်သလား။" },
+            { en: "We are closed on public holidays.", mm: "ရုံးပိတ်ရက်တွေမှာ ပိတ်ပါတယ်။" },
+            { en: "Sign your name here, please.", mm: "ဒီမှာ လက်မှတ်ထိုးပေးပါ။" },
+            { en: "Is this seat taken?", mm: "ဒီခုံမှာ လူရှိသလား။" },
+            { en: "You can download the e-book.", mm: "အီးဘွတ် (e-book) ကို ဒေါင်းလုဒ်ဆွဲလို့ရပါတယ်။" },
+            { en: "Wait for your turn in the queue.", mm: "လူတန်းစီပြီး အလှည့်ကို စောင့်ပါ။" },
+            { en: "Check the shelf mark.", mm: "စာအုပ်စင် နံပါတ်ကို စစ်ဆေးပါ။" },
+            { en: "This is the latest edition.", mm: "ဒါက နောက်ဆုံးထုတ် ထုတ်ဝေမှုပါ။" },
+            { en: "The library offers e-learning resources.", mm: "စာကြည့်တိုက်မှာ အွန်လိုင်းသင်ကြားမှု အရင်းအမြစ်တွေ ရှိပါတယ်။" },
+            { en: "Please turn off the lights when you leave.", mm: "ပြန်ခါနီး မီးပိတ်ပေးခဲ့ပါ။" },
+            { en: "May I borrow a pen?", mm: "ဘောပင် ခဏငှားလို့ရမလား။" },
+            { en: "The printer is out of paper.", mm: "ပရင်တာမှာ စက္ကူကုန်နေပြီ။" },
+            { en: "Thank you for visiting.", mm: "လာရောက်တာ ကျေးဇူးတင်ပါတယ်။" }
+        ];
+
+        const container = document.getElementById('phraseContainer');
+        const searchInput = document.getElementById('searchInput');
+
+        // Helper: escape single quote for onclick
+        function escapeOnclick(text) {
+            return text.replace(/'/g, "\\'");
+        }
+
+        function displayPhrases(data) {
+            container.innerHTML = '';
+            if (data.length === 0) {
+                const emptyCard = document.createElement('div');
+                emptyCard.style.gridColumn = '1 / -1';
+                emptyCard.style.textAlign = 'center';
+                emptyCard.style.padding = '3rem';
+                emptyCard.style.color = 'var(--text-muted)';
+                emptyCard.innerText = '❌ ဘာမှမတွေ့ပါ။ ရှာဖွေမှုကို ပြောင်းကြည့်ပါ။';
+                container.appendChild(emptyCard);
+                return;
+            }
+
+            data.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'phrase-card';
+                const safeEn = escapeOnclick(item.en);
+                card.innerHTML = `
+                    <div class="text-content">
+                        <span class="english">${item.en}</span>
+                        <span class="myanmar">${item.mm}</span>
+                    </div>
+                    <button class="play-btn" onclick="speak('${safeEn}')" aria-label="Play '${item.en}'">🔊</button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // speech function (with cancel to avoid overlap)
+        window.speak = function(text) {
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = 'en-US';
+            utterance.rate = 0.9;
+            utterance.pitch = 1;
+            utterance.volume = 1;
+            window.speechSynthesis.speak(utterance);
+        };
+
+        // live search
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.trim().toLowerCase();
+            if (term === '') {
+                displayPhrases(libraryPhrases);
+                return;
+            }
+            const filtered = libraryPhrases.filter(p => 
+                p.en.toLowerCase().includes(term) || 
+                p.mm.toLowerCase().includes(term)
+            );
+            displayPhrases(filtered);
+        });
+
+        // initial render
+        displayPhrases(libraryPhrases);
+    </script>
+</body>
+</html>
